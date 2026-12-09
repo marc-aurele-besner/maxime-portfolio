@@ -1,0 +1,59 @@
+diff --git a/node_modules/eslint/bin/eslint.js b/node_modules/eslint/bin/eslint.js
+index 6e48581..f82de0f 100755
+--- a/node_modules/eslint/bin/eslint.js
++++ b/node_modules/eslint/bin/eslint.js
+@@ -69,8 +69,9 @@ function readStdin() {
+  * @returns {void}
+  */
+ function spawnExternalCommand(command, args) {
+-	const spawn = require("cross-spawn");
+-	const result = spawn.sync(command, args, {
++	const crossSpawn = require("cross-spawn");
++	const spawnSync = crossSpawn.spawnSync || crossSpawn.sync;
++	const result = spawnSync(command, args, {
+ 		encoding: "utf8",
+ 		stdio: "inherit",
+ 	});
+diff --git a/node_modules/eslint/lib/cli.js b/node_modules/eslint/lib/cli.js
+index d926ef5..a96c7d2 100644
+--- a/node_modules/eslint/lib/cli.js
++++ b/node_modules/eslint/lib/cli.js
+@@ -266,12 +266,13 @@ const cli = {
+ 
+ 			try {
+ 				const flatOptions = await translateOptions(options);
+-				const spawn = require("cross-spawn");
++				const crossSpawn = require("cross-spawn");
++				const spawnSync = crossSpawn.spawnSync || crossSpawn.sync;
+ 				const flags = await cli.calculateInspectConfigFlags(
+ 					flatOptions.overrideConfigFile,
+ 				);
+ 
+-				spawn.sync(
++				spawnSync(
+ 					"npx",
+ 					["@eslint/config-inspector@latest", ...flags],
+ 					{ encoding: "utf8", stdio: "inherit" },
+diff --git a/node_modules/eslint/lib/shared/runtime-info.js b/node_modules/eslint/lib/shared/runtime-info.js
+index 54fd760..6928977 100644
+--- a/node_modules/eslint/lib/shared/runtime-info.js
++++ b/node_modules/eslint/lib/shared/runtime-info.js
+@@ -10,7 +10,8 @@
+ //------------------------------------------------------------------------------
+ 
+ const path = require("node:path");
+-const spawn = require("cross-spawn");
++const crossSpawn = require("cross-spawn");
++const spawnSync = crossSpawn.spawnSync || crossSpawn.sync;
+ const os = require("node:os");
+ const log = require("../shared/logging");
+ const packageJson = require("../../package.json");
+@@ -50,7 +51,7 @@ function environment() {
+ 			return cache.get(key);
+ 		}
+ 
+-		const process = spawn.sync(cmd, args, { encoding: "utf8" });
++		const process = spawnSync(cmd, args, { encoding: "utf8" });
+ 
+ 		if (process.error) {
+ 			throw process.error;

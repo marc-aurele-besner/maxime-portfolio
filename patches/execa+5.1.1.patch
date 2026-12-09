@@ -1,0 +1,31 @@
+diff --git a/node_modules/execa/index.js b/node_modules/execa/index.js
+index 6fc9f12..f3c09c5 100644
+--- a/node_modules/execa/index.js
++++ b/node_modules/execa/index.js
+@@ -1,7 +1,6 @@
+ 'use strict';
+ const path = require('path');
+ const childProcess = require('child_process');
+-const crossSpawn = require('cross-spawn');
+ const stripFinalNewline = require('strip-final-newline');
+ const npmRunPath = require('npm-run-path');
+ const onetime = require('onetime');
+@@ -25,7 +24,17 @@ const getEnv = ({env: envOption, extendEnv, preferLocal, localDir, execPath}) =>
+ };
+ 
+ const handleArguments = (file, args, options = {}) => {
+-	const parsed = crossSpawn._parse(file, args, options);
++	// cross-spawn v8 removed the private `_parse` helper. Keep the command and
++	// the arguments as given; child_process resolves the executable itself.
++	if (typeof file !== 'string') {
++		throw new TypeError('argument file must be a string');
++	}
++	const parsed = {
++		command: file,
++		args: Array.isArray(args) ? args.slice(0) : [],
++		file,
++		options: Object.assign({}, options),
++	};
+ 	file = parsed.command;
+ 	args = parsed.args;
+ 	options = parsed.options;
