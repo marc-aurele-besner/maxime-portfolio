@@ -13399,8 +13399,8 @@ __metadata:
   linkType: hard
 
 "webpack-dev-middleware@npm:^8.3.0":
-  version: 8.9.1
-  resolution: "webpack-dev-middleware@npm:8.9.1"
+  version: 8.10.0
+  resolution: "webpack-dev-middleware@npm:8.10.0"
   dependencies:
     memfs: "npm:^4.68.2"
     mime-db: "npm:^1.54.0"
@@ -13414,7 +13414,7 @@ __metadata:
   peerDependenciesMeta:
     webpack:
       optional: true
-  checksum: 10c0/2d21dc4f46074d60f19717b81121c3036faf15b324844e1fdcb1854bbdfaf91e48485bac1b5fa97b1723fe819f7715541542766eff342821f35b166b3c5276b1
+  checksum: 10c0/d89c0d37b065c63cae0d8fe725dae5704597e1586a6862faa2e923a9ad957708112a64878ddf434e51e4c8d48acf669080403cb9c47d402da121a8796b5a987b
   languageName: node
   linkType: hard
 
